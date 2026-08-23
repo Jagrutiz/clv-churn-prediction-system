@@ -84,10 +84,7 @@ pip install pandas numpy scikit-learn matplotlib seaborn jupyter sqlalchemy open
 3. Run notebooks in order: `01_data_exploration.ipynb` → `02_feature_engineering.ipynb` → `03_modeling.ipynb`
 4. Open `powerbi/clv_churn_dashboard.pbix` in Power BI Desktop, refresh data source
 
-## 📸 Dashboard Preview
-
-*(Add a screenshot of your Power BI dashboard here)*
 
 ## 👤 Author
 
-Jagruti Zunjarrao — [GitHub](https://github.com/Jagrutiz)
+Jagruti Zunjarrao — https://github.com/Jagrutiz
