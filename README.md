@@ -15,7 +15,7 @@ Telecom companies lose a lot of revenue when customers leave. This project:
 | Item | Result |
 |---|---|
 | Customers analysed | 7,043 |
-| Best model | Random Forest, ROC-AUC **0.845** |
+| Best model | Random Forest, ROC-AUC **0.845** (held-out test set) |
 | Customers at risk (churn probability ≥ 50%) | **2,875** |
 | High-risk, high-value customers | **218** |
 | Revenue at risk (model estimate) | **$452,924** |
@@ -42,7 +42,7 @@ The raw data was loaded into SQLite. Features were adapted from the RFM (Recency
 - **Tenure segments:** New / Established / Loyal / Veteran
 
 ### 3. Predictive Modelling
-Two classifiers were trained and compared:
+Two classifiers were trained and compared on a held-out test set:
 
 | Model | ROC-AUC |
 |---|---|
@@ -51,11 +51,13 @@ Two classifiers were trained and compared:
 
 Random Forest was chosen as the main model. It handles non-linear relationships and gives feature importance.
 
-**CLV calculation (simplified):**
+**CLV and revenue at risk (simplified):**
 
 ```
+Expected Lifespan (months) = 1 / Churn Probability
+                             (churn probability floored at 2%, so lifespan is at most 50 months)
 CLV = Monthly Revenue x Expected Lifespan
-Expected Lifespan = 1 / Churn Probability (capped at 60 months)
+Revenue at Risk = CLV x Churn Probability
 ```
 
 ### 4. Dashboard (Power BI)
@@ -80,6 +82,7 @@ The dashboard was built in Power BI Desktop from `outputs/clv_churn_predictions.
 - The CLV formula is simplified. It assumes the churn probability stays constant over time.
 - Revenue at risk is a model-based estimate, not revenue that was actually lost.
 - The percentages above are average predicted probabilities, not observed churn rates.
+- Scores for the dashboard were generated for all 7,043 customers, including those used to train the model. The ROC-AUC of 0.845 is measured on a held-out test set only, so the dashboard figures are slightly optimistic compared with predictions on unseen customers.
 
 ## Project Structure
 
