@@ -16,8 +16,11 @@ Telecom companies lose a lot of revenue when customers leave. This project:
 |---|---|
 | Customers analysed | 7,043 |
 | Best model | Random Forest, ROC-AUC **0.845** |
+| Customers at risk (churn probability ≥ 50%) | **2,875** |
 | High-risk, high-value customers | **218** |
-| Revenue at risk (model estimate) | **$452,920** |
+| Revenue at risk (model estimate) | **$452,924** |
+
+High-risk means a predicted churn probability of 50% or more. High-value means a predicted CLV at or above the median ($164).
 
 ## Tech Stack
 
@@ -57,16 +60,19 @@ Expected Lifespan = 1 / Churn Probability (capped at 60 months)
 
 ### 4. Dashboard (Power BI)
 The dashboard was built in Power BI Desktop from `outputs/clv_churn_predictions.csv`. It has:
-- **KPI cards:** total revenue at risk ($452.92K), customers at risk (3,000+), average churn probability, and the count of high-risk, high-value customers (218)
-- **Priority action table**, sorted by revenue at risk
+- **KPI cards:** total revenue at risk ($452.9K), customers at risk (2,875), average churn probability (0.41), and high-risk, high-value customers (218)
+- **Priority action table** of at-risk customers, sorted by revenue at risk
 - **Churn driver charts** by contract type and payment method
+- **Contract slicer** to filter the page
+
+![Dashboard](powerbi/dashboard.png)
 
 ## Key Findings
 
 - **Month-to-month contracts** have an average predicted churn probability of 62%, against 9% for two-year contracts.
 - **Electronic check** customers have an average predicted churn probability of 62%, roughly double any other payment method.
 - **218 customers** are both high-risk and above the median in value. This is the priority list for retention.
-- Total revenue at risk is estimated at **$452,920**.
+- Total revenue at risk is estimated at **$452,924**.
 
 ## Limitations
 
@@ -89,6 +95,9 @@ sql/
   telco_churn.db                # SQLite database
 outputs/
   clv_churn_predictions.csv     # scored dataset for all customers
+powerbi/
+  clv_churn_dashboard.pbix      # Power BI dashboard
+  dashboard.png                 # dashboard screenshot
 ```
 
 ## How to Run
@@ -101,6 +110,7 @@ outputs/
    pip install pandas numpy scikit-learn matplotlib seaborn jupyter sqlalchemy openpyxl
    ```
 3. Run the notebooks in order: `01_data_exploration.ipynb`, then `02_feature_engineering.ipynb`, then `03_modeling.ipynb`.
+4. Open `powerbi/clv_churn_dashboard.pbix` in Power BI Desktop to explore the dashboard.
 
 ## Author
 
